@@ -1,0 +1,10 @@
+{
+  "name": "embedded-skills",
+  "description": "面向量产级嵌入式固件工程的通用 AI 助手技能集 —— 覆盖架构、C 编码风格、驱动设计、RTOS 设计、ISR 设计、文档生成与 Vitis 专项，适配 STM32、GD32、ESP32、Zynq UltraScale+、MicroBlaze 等平台。",
+  "version": "1.1.0",
+  "author": {
+    "name": "bayze"
+  },
+  "license": "MIT",
+  "keywords": ["embedded", "firmware", "STM32", "FreeRTOS", "MCU", "C", "RTOS", "driver", "ISR", "architecture", "Vitis", "Zynq", "MicroBlaze"]
+}
