@@ -13,7 +13,7 @@
 | 技能 | 说明 |
 | --- | --- |
 | [embedded-architecture](skills/embedded-architecture/SKILL.md) | 固件架构 —— 工程目录结构、分层隔离、依赖规则、平台隔离 |
-| [embedded-cstyle](skills/embedded-cstyle/SKILL.md) | C 编码规范 —— 命名、类型、函数、变量、宏、头文件、内存、错误处理、**注释规则（含 Doxygen 全字段、`_reg.h` 四要素）** |
+| [embedded-cstyle](skills/embedded-cstyle/SKILL.md) | C 编码规范 —— 命名、类型、函数、变量、宏、头文件、内存、错误处理、**注释规则（文件头、公共接口 Doxygen、`_reg.h` 四要素）** |
 | [embedded-driver-design](skills/embedded-driver-design/SKILL.md) | 驱动分层设计 —— 总线抽象、设备上下文、寄存器封装、Mock 测试 |
 | [embedded-rtos-design](skills/embedded-rtos-design/SKILL.md) | RTOS 系统架构 —— 任务拆分、调度、优先级、任务间通信、看门狗 |
 | [embedded-isr-design](skills/embedded-isr-design/SKILL.md) | 中断设计 —— 快进快出（Fast In Fast Out）、事件捕获、延迟处理、FromISR API、优先级层次 |

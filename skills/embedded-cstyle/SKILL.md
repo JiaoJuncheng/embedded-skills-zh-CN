@@ -402,7 +402,9 @@ return -3;
 
 `@layer` 必须与文件所在目录一致（`app` / `module` / `interface` / `bsp` / `platform`）。
 
-### 公共接口 Doxygen（字段必须齐全）
+### 公共接口 Doxygen
+
+多错误码且调用方需按码分支处理时，用 `@retval` 逐个说明（示例）：
 
 ```c
 /**
@@ -424,9 +426,27 @@ error_t motor_set_speed(int32_t rpm);
 
 要求：
 
-- `@brief` + 每个 `@param`（带单位/范围）+ 每个错误码一个 `@retval`（**不用**笼统 `@return` 带过）
+- `@brief` 必须有；每个 `@param` 写清含义，有单位/范围的一定写
+- 返回值必须说明成败条件，**两种写法都接受**：
+  - `@return error_t ...` —— 单错误码、或错误码语义自明且调用方一般不分支时（日常首选）
+  - `@retval <错误码> <含义>` —— 返回多个错误码、且调用方需要**按错误码分支处理**或容易混淆时（如 `ERR_TIMEOUT` 重试 vs `ERR_BUSY` 放弃），**按需使用，不强制逐条列全**
+- 禁止只写 `@return error_t` 而不说明成功/失败条件
 - 有副作用、阻塞、限制条件时加 `@note` / `@warning`；相关接口加 `@see`
 - 结构体用 `@struct`，枚举每个值单独说明
+
+简单接口示例（用 `@return` 即可）：
+
+```c
+/**
+ * @brief 读取当前电机转速
+ *
+ * @param rpm 输出：转速，单位 RPM
+ *
+ * @return error_t ERR_OK 读取成功；rpm 为 NULL 时返回 ERR_INVALID_PARAM
+ * @note 任务上下文调用；ISR 不可调用
+ */
+error_t motor_get_speed(int32_t *rpm);
+```
 
 ### 内部（`static`）函数
 
@@ -515,7 +535,7 @@ taskEXIT_CRITICAL();
 - [ ] 不可变数据都加 `const`
 - [ ] `volatile` 仅用于 ISR/DMA/寄存器变量
 - [ ] 命名遵守 `module_action`、`typename_t`、`MACRO_NAME` 约定
-- [ ] 公共接口有 Doxygen 注释块（`@brief` + 每个 `@param` 带单位/范围 + 逐错误码 `@retval` + `@note`/`@warning`）
+- [ ] 公共接口有 Doxygen 注释块（`@brief` + 每个 `@param` 带单位/范围 + 返回值说明：`@return` 或必要处 `@retval` + `@note`/`@warning`）
 - [ ] 每个 `.c`/`.h` 有文件头（`@file`/`@brief`/`@layer`/SPDX），`@layer` 与目录一致
 - [ ] 每个 `static` 内部函数有一行 `@brief`
 - [ ] 结构体成员、枚举值、宏有注释；无单位整数注明量纲
